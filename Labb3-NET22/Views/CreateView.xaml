@@ -1,0 +1,62 @@
+<UserControl x:Class="Labb3_NET22.Views.CreateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Margin="16">
+    <TextBlock Text="Quiznamn" FontWeight="Bold"/>
+    <TextBox Text="{Binding QuizName}" Margin="0,0,0,12"/>
+
+    <ItemsControl ItemsSource="{Binding Draft}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate>
+          <Border BorderBrush="#DDD" BorderThickness="1" Padding="8" Margin="0,0,0,12">
+            <StackPanel>
+              <TextBlock Text="Frågetext" FontWeight="Bold"/>
+              <TextBox Text="{Binding Text}" Margin="0,0,0,8"/>
+
+              <TextBlock Text="Svarsalternativ" FontWeight="Bold" Margin="0,4,0,4"/>
+              <StackPanel Orientation="Horizontal">
+                <StackPanel Width="180" Margin="0,0,8,0">
+                  <TextBlock Text="Alternativ A"/>
+                  <TextBox Text="{Binding OptionA}"/>
+                </StackPanel>
+                <StackPanel Width="180" Margin="0,0,8,0">
+                  <TextBlock Text="Alternativ B"/>
+                  <TextBox Text="{Binding OptionB}"/>
+                </StackPanel>
+                <StackPanel Width="180">
+                  <TextBlock Text="Alternativ C"/>
+                  <TextBox Text="{Binding OptionC}"/>
+                </StackPanel>
+              </StackPanel>
+
+              <StackPanel Orientation="Horizontal" Margin="0,8,0,0" VerticalAlignment="Center">
+                <TextBlock Text="Rätt svar:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <ComboBox SelectedIndex="{Binding CorrectIndex}" Width="80">
+                  <ComboBoxItem Content="A"/>
+                  <ComboBoxItem Content="B"/>
+                  <ComboBoxItem Content="C"/>
+                </ComboBox>
+              </StackPanel>
+
+              <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <StackPanel Width="240" Margin="0,0,8,0">
+                  <TextBlock Text="Kategori"/>
+                  <TextBox Text="{Binding Category}"/>
+                </StackPanel>
+                <StackPanel Width="320">
+                  <TextBlock Text="Bildsökväg (valfritt)"/>
+                  <TextBox Text="{Binding ImagePath}"/>
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <Button Content="Lägg till fråga" Command="{Binding AddQuestionCommand}" Margin="0,0,8,0"/>
+      <Button Content="Spara (JSON)" Command="{Binding SaveJsonCommand}"/>
+    </StackPanel>
+  </StackPanel>
+</UserControl>

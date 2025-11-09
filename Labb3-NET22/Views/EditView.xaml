@@ -1,0 +1,32 @@
+<UserControl x:Class="Labb3_NET22.Views.EditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="16">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+            <Button Content="Öppna" Command="{Binding OpenCommand}" Margin="0,0,8,0"/>
+            <Button Content="Spara" Command="{Binding SaveCommand}" Margin="0,0,8,0"/>
+            <StackPanel>
+                <TextBlock Text="Quiznamn"/>
+                <TextBox Width="240" Text="{Binding QuizName}"/>
+            </StackPanel>
+        </StackPanel>
+
+        <ListView ItemsSource="{Binding Questions}" SelectedIndex="{Binding SelectedIndex}" Margin="0,8,0,8">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Header="Fråga" DisplayMemberBinding="{Binding Text}"/>
+                    <GridViewColumn Header="A" DisplayMemberBinding="{Binding OptionA}"/>
+                    <GridViewColumn Header="B" DisplayMemberBinding="{Binding OptionB}"/>
+                    <GridViewColumn Header="C" DisplayMemberBinding="{Binding OptionC}"/>
+                    <GridViewColumn Header="Kategori" DisplayMemberBinding="{Binding Category}"/>
+                    <GridViewColumn Header="Rätt (0=A,1=B,2=C)" DisplayMemberBinding="{Binding CorrectIndex}"/>
+                </GridView>
+            </ListView.View>
+        </ListView>
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+            <Button Content="Lägg till" Command="{Binding AddCommand}" Margin="0,0,8,0"/>
+            <Button Content="Ta bort" Command="{Binding RemoveCommand}"/>
+        </StackPanel>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net8.0-windows</TargetFramework>
+        <UseWPF>true</UseWPF>
+        <Nullable>enable</Nullable>
+        <RootNamespace>Labb3_NET22</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Folder Include="DataModels\" />
+    </ItemGroup>
+
+</Project>
